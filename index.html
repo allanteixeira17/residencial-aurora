@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<!--
+  SISTEMA:    Residencial Aurora (projeto fictício de portfólio)
+  TELA:       Página inicial
+  STACK:      HTML/CSS/JS puro
+  TIPOGRAFIA: Cormorant Garamond (títulos) + Outfit (texto)
+  PALETA:     #13202b noite · #f4eee4 areia · #ff8a1f laranja
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Residencial Aurora | Apartamentos de 150 m² com sacada gourmet</title>
+<meta name="description" content="Residencial Aurora, um empreendimento fictício: 8 andares, apartamentos de 150 m² com suíte, sacada com churrasqueira e explorador 3D.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noite: #13202b; --areia: #f4eee4; --laranja: #ff8a1f; --texto: #2a3540;
+    --titulo: 'Cormorant Garamond', Georgia, serif; --corpo: 'Outfit', sans-serif;
+    --margem: clamp(20px, 6vw, 88px);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--areia); color: var(--texto); font: 300 17px/1.6 var(--corpo); }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  h1, h2 { font-family: var(--titulo); font-weight: 500; line-height: 1.04; letter-spacing: -.01em; }
+  h2 { font-size: clamp(36px, 5.5vw, 68px); color: var(--noite); }
+  h1 em, h2 em { color: var(--laranja); }
+  .botao { display: inline-block; padding: 14px 26px; border-radius: 40px; background: var(--laranja); color: #fff; font-weight: 500; font-size: 15px; transition: transform .25s, box-shadow .25s; }
+  .botao:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #ff8a1f55; }
+  :focus-visible { outline: 3px solid var(--laranja); outline-offset: 3px; }
+
+  /* ---------- Topo ---------- */
+  .topo { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(14px + env(safe-area-inset-top)) var(--margem) 14px; color: #fff; transition: background .3s, color .3s; }
+  .topo.solido { background: #f4eee4ee; color: var(--noite); box-shadow: 0 1px 0 #13202b14; backdrop-filter: blur(10px); }
+  .marca { font: 600 24px var(--titulo); white-space: nowrap; }
+  .topo nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+  .topo .botao { padding: 9px 18px; font-size: 14px; }
+  @media (max-width: 640px) { .topo nav a:not(.botao) { display: none; } }
+  #progresso { position: fixed; z-index: 11; top: 0; left: 0; height: 3px; width: 100%; background: var(--laranja); transform-origin: left; transform: scaleX(0); }
+
+  /* ---------- Abertura: o prédio gira com a rolagem ---------- */
+  #abertura { height: 420vh; background: var(--noite); }
+  .palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  #quadro { display: block; width: 100%; height: 100%; }
+  .palco::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#13202b99, transparent 22%, transparent 52%, #13202bcc); }
+  .cena { position: absolute; z-index: 1; left: var(--margem); right: var(--margem); bottom: calc(9vh + env(safe-area-inset-bottom)); max-width: 620px; color: #fff; opacity: 0; visibility: hidden; text-shadow: 0 2px 18px #0007; }
+  .cena h1, .cena h2 { color: #fff; font-size: clamp(38px, 6vw, 80px); }
+  .cena p { margin-top: 12px; max-width: 46ch; }
+  .cena .botao { margin-top: 22px; text-shadow: none; }
+  #rolar { position: absolute; z-index: 1; right: var(--margem); bottom: 4vh; color: #fff; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  #rolar::after { content: ''; display: block; width: 1px; height: 40px; margin: 8px auto 0; background: #fff; animation: descer 1.8s infinite; }
+  @keyframes descer { from { transform: scaleY(0); transform-origin: top; } 60% { transform: scaleY(1); transform-origin: top; } to { opacity: 0; } }
+  @media (max-width: 640px) { #rolar { display: none; } }
+
+  /* ---------- Números ---------- */
+  .numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: #13202b1f; border-bottom: 1px solid #13202b1f; }
+  .numeros div { background: var(--areia); padding: 34px var(--margem); }
+  .numeros strong { display: block; font: 500 clamp(40px, 5vw, 64px)/1 var(--titulo); color: var(--noite); }
+  .numeros span { font-size: 14px; }
+  @media (max-width: 720px) { .numeros { grid-template-columns: repeat(2, 1fr); } .numeros div { padding: 22px var(--margem); } }
+
+  /* ---------- Ambientes ---------- */
+  section.bloco { padding: clamp(64px, 11vw, 140px) var(--margem); }
+  .chamada { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; margin-bottom: 40px; }
+  .chamada p { max-width: 42ch; }
+  .ambientes { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-flow: dense; gap: 14px; }
+  .ambiente { position: relative; grid-column: span 4; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 14px; background: var(--noite); }
+  .ambiente.grande { grid-column: span 8; grid-row: span 2; aspect-ratio: auto; }
+  .ambiente img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+  .ambiente:hover img { transform: scale(1.06); }
+  .ambiente span { position: absolute; inset: auto 0 0; padding: 40px 18px 14px; color: #fff; font: 600 22px var(--titulo); background: linear-gradient(transparent, #13202bd9); }
+  @media (max-width: 900px) { .ambiente, .ambiente.grande { grid-column: span 6; grid-row: auto; aspect-ratio: 4 / 3; } .ambiente.grande { grid-column: span 12; } }
+  @media (max-width: 560px) { .ambiente, .ambiente.grande { grid-column: span 12; } }
+
+  /* ---------- Explorador 3D ---------- */
+  #explorar { background: var(--noite); color: #dfe5ea; }
+  #explorar h2 { color: #fff; }
+  .janela { position: relative; height: 82vh; height: 82svh; min-height: 520px; border-radius: 18px; overflow: hidden; background: #bcd7ee; box-shadow: 0 30px 80px #0006; }
+  .janela iframe { width: 100%; height: 100%; border: 0; }
+  #capa { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; width: 100%; border: 0; background: #13202b59; cursor: pointer; font: inherit; }
+  #capa[hidden] { display: none; }
+  .cheia { display: inline-block; margin-top: 20px; border-bottom: 1px solid var(--laranja); color: #fff; }
+  @media (max-width: 640px) { .janela { height: 70svh; min-height: 420px; } }
+
+  footer { padding: 48px var(--margem) calc(48px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; }
+  footer p { max-width: 60ch; }
+
+  .surge { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .surge.visto { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .surge { opacity: 1; transform: none; transition: none; } #rolar::after { animation: none; } }
+</style>
+</head>
+<body>
+<div id="progresso"></div>
+
+<header class="topo">
+  <a class="marca" href="#abertura">Residencial Aurora</a>
+  <nav>
+    <a href="#ambientes">Ambientes</a>
+    <a href="#explorar">Explorar em 3D</a>
+    <a class="botao" href="predio.html">Abrir o prédio</a>
+  </nav>
+</header>
+
+<main>
+  <section id="abertura" aria-label="Volta ao redor do prédio">
+    <div class="palco">
+      <canvas id="quadro" role="img" aria-label="Câmera girando em torno do Residencial Aurora"></canvas>
+      <div class="cena" data-de="0" data-ate="0.26">
+        <h1>Morar alto,<br><em>viver com calma.</em></h1>
+        <p>Oito andares, dois apartamentos por andar e uma cidade inteira na janela.</p>
+      </div>
+      <div class="cena" data-de="0.36" data-ate="0.64">
+        <h2>Uma sacada para<br><em>o domingo</em></h2>
+        <p>Churrasqueira, bancada e mesa ao lado da sala de jantar, em todos os apartamentos.</p>
+      </div>
+      <div class="cena" data-de="0.76" data-ate="1">
+        <h2>Escolha <em>o seu andar</em></h2>
+        <p>Entre em cada cômodo antes de conhecer pessoalmente.</p>
+        <a class="botao" href="#explorar">Explorar em 3D</a>
+      </div>
+      <div id="rolar">Role</div>
+    </div>
+  </section>
+
+  <div class="numeros">
+    <div><strong data-conta="8">8</strong><span>andares residenciais</span></div>
+    <div><strong data-conta="16">16</strong><span>apartamentos</span></div>
+    <div><strong><span style="font: inherit" data-conta="150">150</span> m²</strong><span>com suíte e dois quartos</span></div>
+    <div><strong data-conta="32">32</strong><span>vagas no subsolo</span></div>
+  </div>
+
+  <section class="bloco" id="ambientes">
+    <div class="chamada surge">
+      <h2>Luz de fim de tarde<br><em>em cada ambiente</em></h2>
+      <p>Toque em um ambiente para entrar nele e caminhar pelo apartamento.</p>
+    </div>
+    <div class="ambientes">
+      <a class="ambiente grande surge" href="predio.html#3/sala"><img src="midia/web/sala-estar.webp" alt="Sala de estar com sofá claro e TV" loading="lazy"><span>Sala de estar</span></a>
+      <a class="ambiente surge" href="predio.html#3/jantar"><img src="midia/web/sala-jantar.webp" alt="Mesa de jantar junto às portas de vidro" loading="lazy"><span>Sala de jantar</span></a>
+      <a class="ambiente surge" href="predio.html#3/cozinha"><img src="midia/web/cozinha.webp" alt="Cozinha extensa com ilha" loading="lazy"><span>Cozinha</span></a>
+      <a class="ambiente surge" href="predio.html#3/sacada"><img src="midia/web/churraqueira.webp" alt="Sacada com churrasqueira e mesa" loading="lazy"><span>Sacada gourmet</span></a>
+      <a class="ambiente surge" href="predio.html#3/suite"><img src="midia/web/quarto-casal.webp" alt="Quarto de casal com vista para a cidade" loading="lazy"><span>Suíte</span></a>
+      <a class="ambiente surge" href="predio.html#3/quarto1"><img src="midia/web/quarto1-2.webp" alt="Quarto de solteiro com mesa de estudos" loading="lazy"><span>Quartos</span></a>
+    </div>
+  </section>
+
+  <section class="bloco" id="explorar">
+    <div class="chamada surge">
+      <h2>O prédio nas<br><em>suas mãos</em></h2>
+      <p>Clique em um andar, veja a planta e entre nos cômodos, em foto ou em 360°.</p>
+    </div>
+    <div class="janela">
+      <iframe data-src="predio.html?3d" title="Explorador 3D do Residencial Aurora"></iframe>
+      <button id="capa"><span class="botao">Explorar o prédio</span></button>
+    </div>
+    <a class="cheia" href="predio.html">Abrir em tela cheia →</a>
+  </section>
+</main>
+
+<footer>
+  <strong class="marca">Residencial Aurora</strong>
+  <p>Projeto fictício criado para portfólio. Imagens e vídeo gerados por inteligência artificial, meramente ilustrativos. Nenhum imóvel está à venda.</p>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const abertura = $('#abertura'), quadro = $('#quadro'), pincel = quadro.getContext('2d');
+const topo = $('.topo'), cenas = [...document.querySelectorAll('.cena')];
+const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- Sequência de quadros do vídeo (tela pequena recebe a versão leve) ----------
+const pequeno = Math.max(screen.width, screen.height) < 1000;
+const pasta = pequeno ? 'm' : 'd', total = pequeno ? 96 : 120;
+const quadros = Array(total);
+let desenhado = null, atual = 0;
+
+function carregar(i) {
+  if (quadros[i]) return Promise.resolve();
+  const img = quadros[i] = new Image();
+  return new Promise(ok => {
+    img.onload = () => { desenhado = null; ok(); };
+    img.onerror = ok;
+    img.src = `midia/web/hero/${pasta}/${String(i).padStart(3, '0')}.webp`;
+  });
+}
+// primeiro um quadro a cada 8, depois vai preenchendo: dá para rolar logo de início
+(async () => {
+  await carregar(0);
+  for (const passo of [8, 4, 2, 1]) {
+    const lote = [];
+    for (let i = 0; i < total; i += passo) lote.push(carregar(i));
+    lote.push(carregar(total - 1));
+    await Promise.all(lote);
+  }
+})();
+
+const pronto = i => quadros[i]?.complete && quadros[i].naturalWidth;
+function desenhar(i) {
+  let n = i;
+  for (let d = 0; d < total; d++) { // o quadro carregado mais próximo
+    if (pronto(i - d)) { n = i - d; break; }
+    if (pronto(i + d)) { n = i + d; break; }
+  }
+  if (!pronto(n) || n === desenhado) return;
+  desenhado = n;
+  const img = quadros[n], W = quadro.width, H = quadro.height;
+  // cobre a tela; em tela em pé, limita o zoom para o prédio aparecer inteiro
+  const k = Math.min(Math.max(W / img.width, H / img.height), W / (img.width * 0.46));
+  const w = img.width * k, h = img.height * k;
+  pincel.fillStyle = '#13202b';
+  pincel.fillRect(0, 0, W, H);
+  const y = h < H ? (H - h) * 0.3 : (H - h) / 2;
+  pincel.drawImage(img, (W - w) / 2, y, w, h);
+  if (h < H) for (const [borda, fim] of [[y, y + h * 0.14], [y + h, y + h * 0.78]]) { // funde a foto no fundo
+    const g = pincel.createLinearGradient(0, borda, 0, fim);
+    g.addColorStop(0, '#13202b');
+    g.addColorStop(1, '#13202b00');
+    pincel.fillStyle = g;
+    pincel.fillRect(0, Math.min(borda, fim) - 1, W, Math.abs(fim - borda) + 2);
+  }
+}
+
+function medir() {
+  const dpr = Math.min(devicePixelRatio, 2);
+  quadro.width = quadro.clientWidth * dpr;
+  quadro.height = quadro.clientHeight * dpr;
+  desenhado = null;
+}
+addEventListener('resize', medir);
+medir();
+
+const limitar = v => Math.min(Math.max(v, 0), 1);
+function animar() {
+  const r = abertura.getBoundingClientRect();
+  const p = limitar(-r.top / (r.height - quadro.clientHeight));
+  if (r.bottom > 0) {
+    atual += (p - atual) * (calmo ? 1 : 0.16); // suaviza os saltos da rodinha
+    desenhar(Math.round(atual * (total - 1)));
+    for (const c of cenas) {
+      const de = +c.dataset.de, ate = +c.dataset.ate;
+      const entra = de === 0 ? 1 : limitar((p - de) / 0.06), sai = ate === 1 ? 1 : limitar((ate - p) / 0.06);
+      const o = Math.min(entra, sai);
+      c.style.opacity = o;
+      c.style.visibility = o ? 'visible' : 'hidden';
+      c.style.transform = `translateY(${(1 - o) * 24}px)`;
+    }
+    $('#rolar').style.opacity = p < 0.03 ? 1 : 0;
+  }
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progresso').style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  topo.classList.toggle('solido', r.bottom < 70);
+  requestAnimationFrame(animar);
+}
+animar();
+
+// ---------- Entrada suave e contadores ----------
+const ver = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  ver.unobserve(e.target);
+  const alvo = e.target.dataset.conta;
+  if (!alvo) return e.target.classList.add('visto');
+  if (calmo) return;
+  const inicio = performance.now();
+  (function passo(t) {
+    const x = limitar((t - inicio) / 1100);
+    e.target.textContent = Math.round(alvo * (1 - (1 - x) ** 3));
+    if (x < 1) requestAnimationFrame(passo);
+  })(inicio);
+}), { threshold: 0.15 });
+document.querySelectorAll('.surge, [data-conta]').forEach(el => ver.observe(el));
+
+// ---------- Explorador: só carrega perto da seção e não "prende" a rolagem ----------
+const moldura = $('.janela iframe'), capa = $('#capa');
+new IntersectionObserver(([e], o) => {
+  if (!e.isIntersecting) return;
+  moldura.src = moldura.dataset.src;
+  o.disconnect();
+}, { rootMargin: '600px' }).observe(moldura);
+capa.onclick = () => {
+  if (matchMedia('(max-width: 640px), (max-height: 500px)').matches) location.href = 'predio.html?3d';
+  else capa.hidden = true;
+};
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) capa.hidden = false; }).observe($('.janela'));
+</script>
+</body>
+</html>
